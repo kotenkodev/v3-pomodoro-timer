@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Pomodoro Focus Timer",
+  "version": "1.0.0",
+  "description": "A simple and effective Pomodoro timer to boost your productivity. Set work and break intervals, track your focus sessions, and customize your workflow directly from your browser.",
+  "icons": {
+    "16": "icon.png",
+    "48": "icon.png",
+    "128": "icon.png"
+  },
+  "action": {
+    "default_icon": {
+      "16": "icon.png",
+      "24": "icon.png",
+      "32": "icon.png"
+    },
+    "default_title": "Pomodoro Focus Timer",
+    "default_popup": "popup.html"
+  },
+  "options_page": "options.html",
+  "permissions": ["storage"]
+}
