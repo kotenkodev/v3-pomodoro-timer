@@ -10,6 +10,13 @@ startTimerBtn.addEventListener("click", () => {
   });
 });
 
+const resetTimerBtn = document.getElementById("reset-timer-btn");
+resetTimerBtn.addEventListener("click", () => {
+  chrome.storage.local.set({ timer: 0, isRunning: false }, () => {
+    startTimerBtn.textContent = "Start Timer";
+  });
+});
+
 const addTaskBtn = document.getElementById("add-task-btn");
 
 addTaskBtn.addEventListener("click", () => addTask());
