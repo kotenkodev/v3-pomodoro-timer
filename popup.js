@@ -1,5 +1,22 @@
 let tasks = [];
 
+function updateTime() {
+  chrome.storage.local.get(["timer"], (res) => {
+    const time = document.getElementById("time");
+    const minutes = 25 - Math.ceil(res.timer / 60);
+    let seconds = "00";
+    if (res.timer % 60 != 0) {
+      seconds = 60 - (res.timer % 60);
+    }
+    time.textContent = `${minutes.toString().padStart(2, "0")}:${seconds
+      .toString()
+      .padStart(2, "0")}`;
+  });
+}
+
+updateTime();
+setInterval(updateTime, 1000);
+
 const startTimerBtn = document.getElementById("start-timer-btn");
 
 startTimerBtn.addEventListener("click", () => {
