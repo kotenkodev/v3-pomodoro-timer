@@ -1,8 +1,17 @@
-const tasks = [];
+let tasks = [];
 
 const addTaskBtn = document.getElementById("add-task-btn");
 
 addTaskBtn.addEventListener("click", () => addTask());
+
+chrome.storage.sync.get(["tasks"], (data) => {
+  tasks = data.tasks ? data.tasks : [];
+  renderTasks();
+});
+
+function saveTasks() {
+  chrome.storage.sync.set({ tasks });
+}
 
 function renderTask(tasksLength) {
   const taskRow = document.createElement("div");
@@ -13,6 +22,7 @@ function renderTask(tasksLength) {
   text.value = tasks[tasksLength];
   text.addEventListener("change", () => {
     tasks[tasksLength] = text.value;
+    saveTasks();
   });
 
   const deleteBtn = document.createElement("button");
@@ -33,11 +43,13 @@ function addTask() {
   const tasksLength = tasks.length;
   tasks.push("");
   renderTask(tasksLength);
+  saveTasks();
 }
 
 function deleteTask(tasksLength) {
   tasks.splice(tasksLength, 1);
   renderTasks();
+  saveTasks();
 }
 
 function renderTasks() {
