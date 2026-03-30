@@ -1,21 +1,50 @@
+const tasks = [];
+
 const addTaskBtn = document.getElementById("add-task-btn");
 
 addTaskBtn.addEventListener("click", () => addTask());
 
-function addTask() {
+function renderTask(tasksLength) {
   const taskRow = document.createElement("div");
 
   const text = document.createElement("input");
   text.type = "text";
   text.placeholder = "Enter a task";
+  text.value = tasks[tasksLength];
+  text.addEventListener("change", () => {
+    tasks[tasksLength] = text.value;
+  });
 
   const deleteBtn = document.createElement("button");
   deleteBtn.type = "button";
   deleteBtn.textContent = "X";
+  deleteBtn.addEventListener("click", () => {
+    deleteTask(tasksLength);
+  });
 
   taskRow.appendChild(text);
   taskRow.appendChild(deleteBtn);
 
   const taskContainer = document.getElementById("task-container");
   taskContainer.appendChild(taskRow);
+}
+
+function addTask() {
+  const tasksLength = tasks.length;
+  tasks.push("");
+  renderTask(tasksLength);
+}
+
+function deleteTask(tasksLength) {
+  tasks.splice(tasksLength, 1);
+  renderTasks();
+}
+
+function renderTasks() {
+  const tasksContainer = document.getElementById("task-container");
+  tasksContainer.textContent = "";
+
+  tasks.forEach((task, taskNum) => {
+    renderTask(taskNum);
+  });
 }
