@@ -1,17 +1,38 @@
 let tasks = [];
 
+const CIRCUMFERENCE = 2 * Math.PI * 52;
+const ringProgress = document.querySelector(".ring-progress");
+
+function updateRing(timer, timeOption) {
+  if (!ringProgress || !timeOption) return;
+  const totalSeconds = timeOption * 60;
+  const remaining = Math.max(0, 1 - timer / totalSeconds);
+  const offset = CIRCUMFERENCE * (1 - remaining);
+  ringProgress.style.strokeDashoffset = offset;
+}
+
 function updateTime() {
   chrome.storage.local.get(["timer", "timeOption"], (res) => {
     const time = document.getElementById("time");
-    const minutes = res.timeOption - Math.ceil(res.timer / 60);
+    const timer = res.timer || 0;
+    const timeOption = res.timeOption || 25;
+
+    const minutes = timeOption - Math.ceil(timer / 60);
     let seconds = "00";
-    if (res.timer % 60 != 0) {
-      seconds = 60 - (res.timer % 60);
+    if (timer % 60 != 0) {
+      seconds = 60 - (timer % 60);
     }
     time.textContent = `${minutes.toString().padStart(2, "0")}:${seconds
       .toString()
       .padStart(2, "0")}`;
+
+    updateRing(timer, timeOption);
   });
+}
+
+if (ringProgress) {
+  ringProgress.style.strokeDasharray = CIRCUMFERENCE;
+  ringProgress.style.strokeDashoffset = 0;
 }
 
 updateTime();
@@ -22,7 +43,12 @@ const startTimerBtn = document.getElementById("start-timer-btn");
 startTimerBtn.addEventListener("click", () => {
   chrome.storage.local.get(["isRunning"], (res) => {
     chrome.storage.local.set({ isRunning: !res.isRunning }, () => {
-      startTimerBtn.textContent = res.isRunning ? "Start Timer" : "Stop Timer";
+      const running = !res.isRunning;
+      const iconSpan = startTimerBtn.querySelector(".btn-icon");
+      const labelSpan = startTimerBtn.querySelector(".btn-label");
+      if (iconSpan) iconSpan.textContent = running ? "⏸" : "▶";
+      if (labelSpan) labelSpan.textContent = running ? "Stop" : "Start";
+      startTimerBtn.classList.toggle("btn-running", running);
     });
   });
 });
@@ -30,12 +56,15 @@ startTimerBtn.addEventListener("click", () => {
 const resetTimerBtn = document.getElementById("reset-timer-btn");
 resetTimerBtn.addEventListener("click", () => {
   chrome.storage.local.set({ timer: 0, isRunning: false }, () => {
-    startTimerBtn.textContent = "Start Timer";
+    const iconSpan = startTimerBtn.querySelector(".btn-icon");
+    const labelSpan = startTimerBtn.querySelector(".btn-label");
+    if (iconSpan) iconSpan.textContent = "▶";
+    if (labelSpan) labelSpan.textContent = "Start";
+    startTimerBtn.classList.remove("btn-running");
   });
 });
 
 const addTaskBtn = document.getElementById("add-task-btn");
-
 addTaskBtn.addEventListener("click", () => addTask());
 
 chrome.storage.sync.get(["tasks"], (data) => {
@@ -49,10 +78,12 @@ function saveTasks() {
 
 function renderTask(tasksLength) {
   const taskRow = document.createElement("div");
+  taskRow.className = "task-item";
 
   const text = document.createElement("input");
   text.type = "text";
-  text.placeholder = "Enter a task";
+  text.className = "task-input";
+  text.placeholder = "Enter a task…";
   text.value = tasks[tasksLength];
   text.addEventListener("change", () => {
     tasks[tasksLength] = text.value;
@@ -61,7 +92,9 @@ function renderTask(tasksLength) {
 
   const deleteBtn = document.createElement("button");
   deleteBtn.type = "button";
-  deleteBtn.textContent = "X";
+  deleteBtn.className = "task-delete";
+  deleteBtn.innerHTML = "&#x2715;";
+  deleteBtn.title = "Delete task";
   deleteBtn.addEventListener("click", () => {
     deleteTask(tasksLength);
   });
@@ -71,6 +104,8 @@ function renderTask(tasksLength) {
 
   const taskContainer = document.getElementById("task-container");
   taskContainer.appendChild(taskRow);
+
+  text.focus();
 }
 
 function addTask() {
@@ -89,7 +124,6 @@ function deleteTask(tasksLength) {
 function renderTasks() {
   const tasksContainer = document.getElementById("task-container");
   tasksContainer.textContent = "";
-
   tasks.forEach((task, taskNum) => {
     renderTask(taskNum);
   });

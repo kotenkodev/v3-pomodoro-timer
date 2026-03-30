@@ -3,18 +3,45 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Pomorodo Timer</title>
+    <title>Pomodoro Timer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="popup.css" />
   </head>
   <body>
-    <div class="header">
-      <img src="./icon.png" alt="" />
+    <div class="wrapper">
+      <div class="header">
+        <img src="./icon.png" alt="Pomodoro" class="logo" />
+        <span class="app-label">focus</span>
+      </div>
+
+      <div class="timer-ring">
+        <svg class="ring-svg" viewBox="0 0 120 120">
+          <circle class="ring-track" cx="60" cy="60" r="52" />
+          <circle class="ring-progress" cx="60" cy="60" r="52" stroke-dasharray="326.7" stroke-dashoffset="0" />
+        </svg>
+        <h1 id="time">00:00</h1>
+      </div>
+
+      <div class="controls">
+        <button id="start-timer-btn" class="btn btn-primary">
+          <span class="btn-icon">▶</span>
+          <span class="btn-label">Start</span>
+        </button>
+        <button id="reset-timer-btn" class="btn btn-ghost">
+          <span class="btn-icon">↺</span>
+          <span class="btn-label">Reset</span>
+        </button>
+      </div>
+
+      <button id="add-task-btn" class="btn btn-add">
+        <span class="btn-icon">+</span>
+        Add Task
+      </button>
+
+      <div id="task-container" class="task-container"></div>
     </div>
-    <h1 id="time">00:00</h1>
-    <button id="start-timer-btn">Start Timer</button>
-    <button id="reset-timer-btn">Reset Timer</button>
-    <button id="add-task-btn">Add Task</button>
-    <div id="task-container"></div>
+    <script src="popup.js"></script>
   </body>
-  <script src="popup.js"></script>
 </html>

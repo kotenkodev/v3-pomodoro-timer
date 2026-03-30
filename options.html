@@ -3,8 +3,36 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Pomodoro Options Page</title>
+    <title>Pomodoro Extension Options</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="options.css" />
   </head>
-  <body></body>
+  <body>
+    <div class="page">
+      <header class="page-header">
+        <span class="app-label">Pomodoro</span>
+        <h1>Settings</h1>
+        <p class="page-subtitle">Customise your focus session</p>
+      </header>
+
+      <main class="options-card">
+        <div class="field-group">
+          <label class="field-label" for="time-option">Session length</label>
+          <p class="field-hint">How many minutes per focus block?</p>
+          <div class="input-row">
+            <input id="time-option" class="number-input" type="number" min="1" max="60" value="25" />
+            <span class="input-unit">min</span>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <button id="save-btn" class="btn btn-primary">Save Settings</button>
+        <p class="save-note" id="save-note"></p>
+      </main>
+    </div>
+    <script src="options.js"></script>
+  </body>
 </html>
