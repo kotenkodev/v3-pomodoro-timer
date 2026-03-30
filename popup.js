@@ -1,5 +1,6 @@
 let tasks = [];
 
+// Ring circumference: 2 * π * r = 2 * π * 52 ≈ 326.7
 const CIRCUMFERENCE = 2 * Math.PI * 52;
 const ringProgress = document.querySelector(".ring-progress");
 
@@ -76,15 +77,27 @@ function saveTasks() {
   chrome.storage.sync.set({ tasks });
 }
 
+function autoResize(el) {
+  el.style.height = "auto";
+  el.style.height = el.scrollHeight + "px";
+}
+
 function renderTask(tasksLength) {
   const taskRow = document.createElement("div");
   taskRow.className = "task-item";
 
-  const text = document.createElement("input");
-  text.type = "text";
+  const text = document.createElement("textarea");
   text.className = "task-input";
   text.placeholder = "Enter a task…";
   text.value = tasks[tasksLength];
+  text.rows = 1;
+
+  text.addEventListener("input", () => {
+    autoResize(text);
+    tasks[tasksLength] = text.value;
+    saveTasks();
+  });
+
   text.addEventListener("change", () => {
     tasks[tasksLength] = text.value;
     saveTasks();
@@ -105,7 +118,11 @@ function renderTask(tasksLength) {
   const taskContainer = document.getElementById("task-container");
   taskContainer.appendChild(taskRow);
 
-  text.focus();
+  // Resize after DOM insertion so scrollHeight is accurate
+  requestAnimationFrame(() => autoResize(text));
+
+  // Only focus brand-new empty tasks
+  if (tasks[tasksLength] === "") text.focus();
 }
 
 function addTask() {
